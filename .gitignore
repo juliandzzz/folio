@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+crates/folio-core/target/
+.cargo_home/
+*.swp
+Folio.xcodeproj/

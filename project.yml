@@ -1,0 +1,66 @@
+name: Folio
+options:
+  bundleIdPrefix: com.folio.app
+  deploymentTarget:
+    macOS: "27.0"
+  xcodeVersion: "27.2"
+settings:
+  base:
+    ARCHS: arm64
+    SWIFT_VERSION: 6.0
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    HEADER_SEARCH_PATHS: $(inherited) $(PROJECT_DIR)/Sources/CFolioCore/include
+    SWIFT_INCLUDE_PATHS: $(inherited) $(PROJECT_DIR)/Sources/CFolioCore/include
+    LIBRARY_SEARCH_PATHS: $(inherited) $(PROJECT_DIR)/crates/folio-core/target/release
+targets:
+  FolioCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/FolioCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: FolioCore
+  Folio:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/FolioApp
+      - path: Resources/AppIcon.icon
+        buildPhase: resources
+    entitlements:
+      path: Resources/Folio.entitlements
+    settings:
+      base:
+        INFOPLIST_FILE: Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.folio.app.Folio
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_MODULE_NAME: FolioApp
+        OTHER_LDFLAGS: $(inherited) -lfolio_core -lsqlite3
+    dependencies:
+      - target: FolioCore
+      - target: FolioQuickLookPreview
+        embed: true
+      - target: FolioQuickLookThumbnails
+        embed: true
+  FolioQuickLookPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources/FolioQuickLookPreview
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/FolioQuickLookPreview/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.folio.app.Folio.QuickLookPreview
+        SKIP_INSTALL: YES
+  FolioQuickLookThumbnails:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources/FolioQuickLookThumbnails
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/FolioQuickLookThumbnails/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.folio.app.Folio.QuickLookThumbnails
+        SKIP_INSTALL: YES

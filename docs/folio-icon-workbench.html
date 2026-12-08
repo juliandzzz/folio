@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — App Icon Workbench (macOS 27 Liquid Glass)</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: rgba(17, 24, 39, 0.1);
+      --accent: #243d77;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 32px; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 24px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .card h2 { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-stage {
+      display: grid; place-items: center; height: 320px; border-radius: 14px;
+      transition: background 0.2s ease; position: relative; overflow: hidden;
+    }
+    .hero-stage.light { background: linear-gradient(135deg, #eef2f7, #dde4ee); }
+    .hero-stage.dark { background: linear-gradient(135deg, #11141a, #1d222d); }
+    .hero-stage.wallpaper { background: radial-gradient(circle at 25% 25%, #3b5998, #1a243d 55%, #0e1320); }
+    .squircle { clip-path: url(#apple-squircle); display: block; }
+    .hero-wrap { position: relative; width: 256px; height: 256px; filter: drop-shadow(0 16px 28px rgba(0,0,0,0.22)); }
+    .hero-wrap svg.icon-svg { width: 256px; height: 256px; }
+    .guide-overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+    .guide-overlay.visible { opacity: 1; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button, label.toggle {
+      font: inherit; font-size: 12px; font-weight: 500; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .appearances { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .app-tile { border-radius: 12px; padding: 16px; display: grid; place-items: center; gap: 10px; }
+    .app-tile.light { background: #eef1f6; }
+    .app-tile.dark { background: #151821; color: #e5e7eb; }
+    .app-tile.tinted { background: #172329; color: #cbd5e1; }
+    .app-tile .label { font-size: 12px; font-weight: 500; }
+    .tinted-filter { filter: grayscale(1) contrast(1.12) sepia(0.35) hue-rotate(155deg) saturate(1.4); }
+    .sizes-strip { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 14px; border-radius: 12px; margin-bottom: 10px; }
+    .sizes-strip.light { background: #eef1f6; }
+    .sizes-strip.dark { background: #14171f; color: #9ca3af; }
+    .size-cell { display: grid; justify-items: center; gap: 6px; }
+    .size-cell span { font-size: 11px; font-variant-numeric: tabular-nums; }
+    .dock {
+      display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px;
+      border-radius: 20px; background: rgba(255,255,255,0.55); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    .dock-peer { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; font-weight: 700; color: #fff; }
+    .export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .hidden-master { position: absolute; width: 0; height: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <clipPath id="apple-squircle" clipPathUnits="objectBoundingBox">
+        <path id="squircle-path" d="M 0.5,0 C 0.145,0 0,0.145 0,0.5 C 0,0.855 0.145,1 0.5,1 C 0.855,1 1,0.855 1,0.5 C 1,0.145 0.855,0 0.5,0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Master 1024x1024 Unmasked Semantic SVG -->
+  <div class="hidden-master">
+    <svg id="master-icon" viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stop-color="#253D77"/>
+          <stop offset="100%" stop-color="#0E193C"/>
+        </linearGradient>
+        <linearGradient id="backSheetGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#DAE4F7"/>
+          <stop offset="100%" stop-color="#A6B8DA"/>
+        </linearGradient>
+        <linearGradient id="frontSheetGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0%" stop-color="#FAFBFD"/>
+          <stop offset="100%" stop-color="#DFE7F4"/>
+        </linearGradient>
+        <linearGradient id="spineGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#AEBFD9"/>
+          <stop offset="100%" stop-color="#C9D6EB"/>
+        </linearGradient>
+        <linearGradient id="ribbonGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stop-color="#FF5E50"/>
+          <stop offset="55%" stop-color="#E2392E"/>
+          <stop offset="100%" stop-color="#B91D1A"/>
+        </linearGradient>
+      </defs>
+      <g id="bg">
+        <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+      </g>
+      <g id="fg-back" opacity="0.82">
+        <path fill="url(#backSheetGrad)" d="M 320,196 H 752 A 66,66 0 0 1 818,262 V 710 A 66,66 0 0 1 752,776 H 320 A 34,34 0 0 1 286,742 V 230 A 34,34 0 0 1 320,196 Z"/>
+      </g>
+      <g id="fg-mid">
+        <path fill="url(#frontSheetGrad)" d="M 240,246 H 678 A 68,68 0 0 1 746,314 V 766 A 68,68 0 0 1 678,834 H 240 A 34,34 0 0 1 206,800 V 280 A 34,34 0 0 1 240,246 Z"/>
+        <path fill="url(#spineGrad)" d="M 240,246 H 294 V 834 H 240 A 34,34 0 0 1 206,800 V 280 A 34,34 0 0 1 240,246 Z"/>
+      </g>
+      <g id="fg-front">
+        <path fill="url(#ribbonGrad)" d="M 534,160 H 626 A 20,20 0 0 1 646,180 V 514 A 10,10 0 0 1 629.2,521.4 L 580,474 L 530.8,521.4 A 10,10 0 0 1 514,514 V 180 A 20,20 0 0 1 534,160 Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Folio — App Icon Workbench</h1>
+        <div class="sub">Direction A: Archival Bound Folio &amp; Vermilion Ribbon · 1024×1024 Master SVG · macOS 27 Liquid Glass Source</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Hero Preview (256 px)</h2>
+        <div id="hero-stage" class="hero-stage light">
+          <div class="hero-wrap">
+            <div id="hero-slot" class="squircle"></div>
+            <svg id="guides" class="guide-overlay" viewBox="0 0 1024 1024">
+              <circle cx="512" cy="512" r="410" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="16 12"/>
+              <rect x="102" y="102" width="820" height="820" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="10 10"/>
+              <line x1="512" y1="0" x2="512" y2="1024" stroke="rgba(34,211,238,0.4)" stroke-width="2"/>
+              <line x1="0" y1="512" x2="1024" y2="512" stroke="rgba(34,211,238,0.4)" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="active" onclick="setBackdrop('light', this)">Light</button>
+          <button onclick="setBackdrop('dark', this)">Dark</button>
+          <button onclick="setBackdrop('wallpaper', this)">Wallpaper</button>
+          <label class="toggle"><input type="checkbox" onchange="toggleGuides(this.checked)"> 80% Safe Zone</label>
+        </div>
+      </section>
+
+      <div style="display:grid; gap:24px;">
+        <section class="card">
+          <h2>Appearance Check (Default / Dark / Tinted)</h2>
+          <div class="appearances">
+            <div class="app-tile light"><div class="squircle" data-size="112"></div><div class="label">Default</div></div>
+            <div class="app-tile dark"><div class="squircle" data-size="112" data-dark="1"></div><div class="label">Dark Surface</div></div>
+            <div class="app-tile tinted"><div class="squircle tinted-filter" data-size="112"></div><div class="label">Tinted / Mono</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Real-Size Legibility &amp; Dock Density</h2>
+          <div id="sizes-light" class="sizes-strip light"></div>
+          <div id="sizes-dark" class="sizes-strip dark"></div>
+          <div style="margin-top:12px;">
+            <div class="dock">
+              <div class="dock-peer squircle" style="background:linear-gradient(#5ac8fa,#007aff);">F</div>
+              <div class="dock-peer squircle" style="background:linear-gradient(#ffd60a,#ff9f0a);">N</div>
+              <div id="dock-folio" class="squircle" style="width:52px;height:52px;"></div>
+              <div class="dock-peer squircle" style="background:linear-gradient(#34c759,#248a3d);">S</div>
+              <div class="dock-peer squircle" style="background:linear-gradient(#3a3a3c,#1c1c1e);">T</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Production Export (Full-Bleed Unmasked Default)</h2>
+          <div class="controls" style="margin-top:0">
+            <label class="toggle"><input id="mask-export" type="checkbox"> Apply Squircle Mask (Web/README only)</label>
+          </div>
+          <div class="export-row">
+            <button class="primary" onclick="exportPNG(1024)">PNG 1024</button>
+            <button onclick="exportPNG(512)">PNG 512</button>
+            <button onclick="exportPNG(256)">PNG 256</button>
+            <button onclick="exportPNG(128)">PNG 128</button>
+            <button onclick="exportPNG(64)">PNG 64</button>
+            <button onclick="exportLayer('fg-front', 'ribbon.svg')">SVG ribbon.svg</button>
+            <button onclick="exportLayer('fg-mid', 'folio-front.svg')">SVG folio-front.svg</button>
+            <button onclick="exportLayer('fg-back', 'folio-back.svg')">SVG folio-back.svg</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Programmatic superellipse n=5 path for continuous Apple squircle preview mask
+    (function buildSquircle() {
+      const n = 5, steps = 256, pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * Math.PI * 2;
+        const ct = Math.cos(t), st = Math.sin(t);
+        const x = 0.5 + 0.5 * Math.sign(ct) * Math.pow(Math.abs(ct), 2 / n);
+        const y = 0.5 + 0.5 * Math.sign(st) * Math.pow(Math.abs(st), 2 / n);
+        pts.push((i === 0 ? "M " : "L ") + x.toFixed(5) + "," + y.toFixed(5));
+      }
+      document.getElementById("squircle-path").setAttribute("d", pts.join(" ") + " Z");
+    })();
+
+    function cloneMaster(size) {
+      const svg = document.getElementById("master-icon").cloneNode(true);
+      svg.removeAttribute("id");
+      svg.classList.add("icon-svg");
+      svg.setAttribute("width", size);
+      svg.setAttribute("height", size);
+      return svg;
+    }
+
+    document.getElementById("hero-slot").appendChild(cloneMaster(256));
+    document.getElementById("dock-folio").appendChild(cloneMaster(52));
+    document.querySelectorAll("[data-size]").forEach(el => el.appendChild(cloneMaster(Number(el.dataset.size))));
+
+    const sizes = [180, 120, 64, 60, 32, 20, 16];
+    for (const id of ["sizes-light", "sizes-dark"]) {
+      const host = document.getElementById(id);
+      for (const s of sizes) {
+        const cell = document.createElement("div");
+        cell.className = "size-cell";
+        const box = document.createElement("div");
+        box.className = "squircle";
+        box.style.width = s + "px";
+        box.style.height = s + "px";
+        box.appendChild(cloneMaster(s));
+        const lbl = document.createElement("span");
+        lbl.textContent = s + "px";
+        cell.append(box, lbl);
+        host.appendChild(cell);
+      }
+    }
+
+    function setBackdrop(kind, btn) {
+      const stage = document.getElementById("hero-stage");
+      stage.className = "hero-stage " + kind;
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function toggleGuides(on) {
+      document.getElementById("guides").classList.toggle("visible", on);
+    }
+    function exportPNG(size) {
+      const master = document.getElementById("master-icon");
+      const xml = new XMLSerializer().serializeToString(master);
+      const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = size; c.height = size;
+        const ctx = c.getContext("2d");
+        if (document.getElementById("mask-export").checked) {
+          ctx.beginPath();
+          const n = 5, steps = 256;
+          for (let i = 0; i <= steps; i++) {
+            const t = (i / steps) * Math.PI * 2;
+            const ct = Math.cos(t), st = Math.sin(t);
+            const x = (0.5 + 0.5 * Math.sign(ct) * Math.pow(Math.abs(ct), 2 / n)) * size;
+            const y = (0.5 + 0.5 * Math.sign(st) * Math.pow(Math.abs(st), 2 / n)) * size;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath(); ctx.clip();
+        }
+        ctx.drawImage(img, 0, 0, size, size);
+        c.toBlob(b => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(b);
+          a.download = "folio-icon-" + size + ".png";
+          a.click();
+        }, "image/png");
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+    function exportLayer(groupId, filename) {
+      const master = document.getElementById("master-icon");
+      const defs = master.querySelector("defs").outerHTML;
+      const g = master.querySelector('#' + groupId).outerHTML;
+      const out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">' + defs + g + "</svg>";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([out], { type: "image/svg+xml" }));
+      a.download = filename;
+      a.click();
+    }
+  </script>
+</body>
+</html>
