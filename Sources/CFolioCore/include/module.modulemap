@@ -1,0 +1,4 @@
+module CFolioCore {
+    header "folio_core.h"
+    export *
+}

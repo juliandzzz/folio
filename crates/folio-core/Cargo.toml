@@ -1,0 +1,30 @@
+[package]
+name = "folio_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+phf = { version = "0.11", default-features = false }
+unicode-normalization = "0.1"
+memchr = "2.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+strsim = "0.11"
+quick-xml = "0.41"
+
+[build-dependencies]
+phf_codegen = "0.11"
+cbindgen = "0.29"
+plist = "1.7"
+
+[profile.test]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

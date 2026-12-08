@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="ribbonGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FF5E50"/>
+      <stop offset="55%" stop-color="#E2392E"/>
+      <stop offset="100%" stop-color="#B91D1A"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ribbonGrad)" d="M 534,160 H 626 A 20,20 0 0 1 646,180 V 514 A 10,10 0 0 1 629.2,521.4 L 580,474 L 530.8,521.4 A 10,10 0 0 1 514,514 V 180 A 20,20 0 0 1 534,160 Z"/>
+</svg>
