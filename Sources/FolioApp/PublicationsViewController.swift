@@ -70,6 +70,9 @@ public final class PublicationsViewController: NSViewController, NSTableViewData
     private let scrollView = NSScrollView()
     private let internalTableView = FolioTableView()
     public var tableView: NSTableView { internalTableView }
+    private var authorFormat = UserDefaults.standard.folioAuthorDisplayFormat
+    private var ignoredSortTerms = UserDefaults.standard.folioIgnoredSortTerms
+    private(set) var comfortableRows = UserDefaults.standard.folioComfortableRows
     private var isSyncingSelection = false
     var onPreviewPDF: (() -> Void)?
     var onClearSearch: (() -> Void)?
@@ -136,7 +139,7 @@ public final class PublicationsViewController: NSViewController, NSTableViewData
             self,
             selector: #selector(handleUserDefaultsChanged),
             name: UserDefaults.didChangeNotification,
-            object: nil
+            object: UserDefaults.standard
         )
     }
 
@@ -192,10 +195,22 @@ public final class PublicationsViewController: NSViewController, NSTableViewData
     }
 
     @objc private func handleUserDefaultsChanged() {
-        applyDensity()
-        if store.sort.column == .title {
+        let defaults = UserDefaults.standard
+        let density = defaults.folioComfortableRows
+        let format = defaults.folioAuthorDisplayFormat
+        let terms = defaults.folioIgnoredSortTerms
+        let densityChanged = density != comfortableRows
+        let formatChanged = format != authorFormat
+        let needsSort = terms != ignoredSortTerms && store.sort.column == .title
+        ignoredSortTerms = terms
+        authorFormat = format
+        if densityChanged {
+            comfortableRows = density
+            applyDensity()
+        }
+        if needsSort {
             store.refreshSort()
-        } else {
+        } else if densityChanged || formatChanged {
             reloadPreservingSelection()
         }
     }
@@ -239,8 +254,6 @@ public final class PublicationsViewController: NSViewController, NSTableViewData
     func setSort(_ sort: LibrarySort) {
         internalTableView.sortDescriptors = [NSSortDescriptor(key: sort.column.rawValue, ascending: sort.ascending)]
     }
-
-    var comfortableRows: Bool { UserDefaults.standard.bool(forKey: "folio.comfortableRows") }
 
     private func applyDensity() {
         internalTableView.rowHeight = comfortableRows ? 44 : 26
@@ -415,8 +428,7 @@ public final class PublicationsViewController: NSViewController, NSTableViewData
         case .pubType: cell.textField?.stringValue = pub.entryType
         case .citeKey: cell.textField?.stringValue = pub.citeKey
         case .author:
-            let format = FolioSettingsSnapshot.current().authorDisplayFormat
-            cell.textField?.stringValue = format.format(pub.authors, fallback: pub.authorSummary)
+            cell.textField?.stringValue = authorFormat.format(pub.authors, fallback: pub.authorSummary)
         case .year: cell.textField?.stringValue = pub.year
         case .journal: cell.textField?.stringValue = pub.journalOrVenue
         case .rating: cell.textField?.stringValue = pub.rating > 0 ? String(repeating: "★", count: pub.rating) : ""

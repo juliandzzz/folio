@@ -382,7 +382,7 @@ extension MainWindowController: NSMenuItemValidation, NSToolbarItemValidation {
     }
 
     @objc func changeDensity(_ item: NSMenuItem) {
-        UserDefaults.standard.set(item.tag == 1, forKey: "folio.comfortableRows")
+        UserDefaults.standard.folioComfortableRows = item.tag == 1
     }
 
     @objc func quickLookSelection() { publicationsVC.quickLook(selection) }

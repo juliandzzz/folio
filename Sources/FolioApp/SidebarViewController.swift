@@ -6,6 +6,7 @@ import FolioCore
 @MainActor
 public final class SidebarViewController: NSViewController, NSOutlineViewDataSource, NSOutlineViewDelegate, NSMenuDelegate {
     private let groupStore: GroupTreeStore
+    private var showCounts = UserDefaults.standard.folioShowSidebarCounts
     private let onSelect: (SidebarSelection) -> Void
     private let onCreateCollection: (String) -> Void
     private let onRenameCollection: (UUID, String) -> Void
@@ -96,12 +97,19 @@ public final class SidebarViewController: NSViewController, NSOutlineViewDataSou
             self,
             selector: #selector(handleUserDefaultsChanged),
             name: UserDefaults.didChangeNotification,
-            object: nil
+            object: UserDefaults.standard
         )
     }
 
     @objc private func handleUserDefaultsChanged() {
-        reload()
+        let showCounts = UserDefaults.standard.folioShowSidebarCounts
+        guard showCounts != self.showCounts else { return }
+        self.showCounts = showCounts
+        let visible = outlineView.rows(in: outlineView.visibleRect)
+        if visible.length > 0 {
+            outlineView.reloadData(forRowIndexes: IndexSet(integersIn: visible.location..<NSMaxRange(visible)),
+                                   columnIndexes: IndexSet(integer: 0))
+        }
     }
 
     public func reload() {
@@ -289,7 +297,7 @@ public final class SidebarViewController: NSViewController, NSOutlineViewDataSou
             v.identifier = id
             return v
         }()
-        cell.configure(title: box.item.title, symbolName: box.item.symbolName, count: box.item.count)
+        cell.configure(title: box.item.title, symbolName: box.item.symbolName, count: showCounts ? box.item.count : 0)
         return cell
     }
 
@@ -343,7 +351,6 @@ private final class SidebarCountCellView: NSTableCellView {
     func configure(title: String, symbolName: String, count: Int) {
         titleLabel.stringValue = title
         iconView.image = NSImage(systemSymbolName: symbolName, accessibilityDescription: title)
-        let showCounts = FolioSettingsSnapshot.current().showSidebarCounts
-        countLabel.stringValue = (showCounts && count > 0) ? "\(count)" : ""
+        countLabel.stringValue = count > 0 ? String(count) : ""
     }
 }
