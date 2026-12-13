@@ -82,6 +82,25 @@ public enum CiteBracketStyle: String, CaseIterable, Sendable, Identifiable {
     }
 }
 
+public extension UserDefaults {
+    var folioAuthorDisplayFormat: AuthorDisplayFormat {
+        AuthorDisplayFormat(rawValue: string(forKey: "folio.authorDisplayFormat") ?? "") ?? .firstLast
+    }
+
+    var folioShowSidebarCounts: Bool {
+        object(forKey: "folio.showSidebarCounts") as? Bool ?? true
+    }
+
+    var folioIgnoredSortTerms: String {
+        string(forKey: "folio.ignoredSortTerms") ?? "The, A, An"
+    }
+
+    var folioComfortableRows: Bool {
+        get { bool(forKey: "folio.comfortableRows") }
+        set { set(newValue, forKey: "folio.comfortableRows") }
+    }
+}
+
 /// Immutable thread-safe snapshot of Folio settings backed by `UserDefaults.standard`.
 public struct FolioSettingsSnapshot: Sendable {
     // General
@@ -141,9 +160,9 @@ public struct FolioSettingsSnapshot: Sendable {
             warnBeforeDelete: d.object(forKey: "folio.warnBeforeDelete") as? Bool ?? true,
             warnBeforeCiteKeyChange: d.object(forKey: "folio.warnBeforeCiteKeyChange") as? Bool ?? false,
             askToTrashFiles: d.object(forKey: "folio.askToTrashFiles") as? Bool ?? true,
-            authorDisplayFormat: AuthorDisplayFormat(rawValue: d.string(forKey: "folio.authorDisplayFormat") ?? "") ?? .firstLast,
-            showSidebarCounts: d.object(forKey: "folio.showSidebarCounts") as? Bool ?? true,
-            ignoredSortTerms: d.string(forKey: "folio.ignoredSortTerms") ?? "The, A, An",
+            authorDisplayFormat: d.folioAuthorDisplayFormat,
+            showSidebarCounts: d.folioShowSidebarCounts,
+            ignoredSortTerms: d.folioIgnoredSortTerms,
             bibEncoding: BibTeXEncodingOption(rawValue: d.string(forKey: "folio.bibEncoding") ?? "") ?? .utf8,
             shouldTeXifyOnSave: d.bool(forKey: "folio.shouldTeXifyOnSave"),
             saveAnnoteAtEnd: d.bool(forKey: "folio.saveAnnoteAtEnd"),

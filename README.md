@@ -2,7 +2,7 @@
 
 Native macOS 27 BibTeX reference manager (Swift 6 + Rust) as a modern alternative to BibDesk for plain-.bib libraries.
 
-**Status:** `v0.1.0` (early alpha) · **Platform:** macOS 27.0+ (`arm64` Apple Silicon only, ad-hoc signed) · **License:** unlicensed (no `LICENSE` file yet)
+**Status:** `v0.1.1` (early alpha) · **Platform:** macOS 27.0+ (`arm64` Apple Silicon only, ad-hoc signed) · **License:** unlicensed (no `LICENSE` file yet)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/folio-main-dark.png">
@@ -16,11 +16,11 @@ Native macOS 27 BibTeX reference manager (Swift 6 + Rust) as a modern alternativ
 
 ### Prebuilt macOS App (Apple Silicon)
 
-Download `Folio-0.1.0-macOS-arm64.zip` and `Folio-0.1.0-macOS-arm64.zip.sha256` from [GitHub Releases](https://github.com/juliandzzz/folio/releases/latest), verify the checksum, and unzip into `/Applications`:
+Download `Folio-0.1.1-macOS-arm64.zip` and `Folio-0.1.1-macOS-arm64.zip.sha256` from [GitHub Releases](https://github.com/juliandzzz/folio/releases/latest), verify the checksum, and unzip into `/Applications`:
 
 ```bash
-shasum -a 256 -c Folio-0.1.0-macOS-arm64.zip.sha256
-unzip Folio-0.1.0-macOS-arm64.zip -d /Applications
+shasum -a 256 -c Folio-0.1.1-macOS-arm64.zip.sha256
+unzip Folio-0.1.1-macOS-arm64.zip -d /Applications
 xattr -dr com.apple.quarantine /Applications/Folio.app
 open -a /Applications/Folio.app path/to/library.bib
 ```
@@ -60,7 +60,7 @@ swift test
 
 ## Architecture & BibDesk Compatibility
 
-Folio edits existing BibDesk `.bib` files in place without migrating them into a database. Because this is `v0.1.0` alpha and writes directly to your `.bib` file on save, keep your bibliography under Git or regular backups.
+Folio edits existing BibDesk `.bib` files in place without migrating them into a database. Because this is `v0.1.1` alpha and writes directly to your `.bib` file on save, keep your bibliography under Git or regular backups.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
