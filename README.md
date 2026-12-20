@@ -2,7 +2,7 @@
 
 Native macOS 27 BibTeX reference manager (Swift 6 + Rust) as a modern alternative to BibDesk for plain-.bib libraries.
 
-**Status:** `v0.1.1` (early alpha) · **Platform:** macOS 27.0+ (`arm64` Apple Silicon only, ad-hoc signed) · **License:** unlicensed (no `LICENSE` file yet)
+**Status:** `v0.1.1` (early alpha) · **Platform:** macOS 27.0+ (`arm64` Apple Silicon only, ad-hoc signed) · **License:** [MITNC-1.0](LICENSE) (MIT-style terms excluding Anthropic, PBC)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/folio-main-dark.png">
@@ -56,7 +56,7 @@ swift test
 - **Older macOS, Intel Macs, Windows, or Linux:** Folio sets `LSMinimumSystemVersion` to `27.0` and builds for `arm64` only.
 - **Cloud sync, team libraries, or Word/Google Docs plugins:** Folio operates strictly on local `.bib` files and has no cloud backend, browser extension, or word-processor integration (use Zotero).
 - **Classic BibDesk AppleScript, Web Groups, or RTF templates:** Folio has no AppleScript dictionary, Z39.50/Web Group scrapers, or export template engine (it provides two Shortcuts actions via `AppIntents` instead).
-- **Notarized binaries or open-source license requirements:** Releases are ad-hoc signed, and no `LICENSE` file has been added yet.
+- **Notarized binaries or OSI open-source license requirements:** Releases are ad-hoc signed and licensed under source-available [MITNC-1.0](LICENSE) (not an OSI-approved license).
 
 ## Architecture & BibDesk Compatibility
 
@@ -90,3 +90,7 @@ Folio edits existing BibDesk `.bib` files in place without migrating them into a
 - [AGENTS.md](AGENTS.md) — module dependency DAG, C FFI boundary rules, and architectural invariants.
 - [project.yml](project.yml) & [build.sh](build.sh) — XcodeGen bundle packaging (with QuickLook extensions) vs. standalone SwiftPM build script.
 - [GitHub Releases](https://github.com/juliandzzz/folio/releases) — prebuilt Apple Silicon `.zip` archives and SHA-256 checksums.
+
+## License
+
+MIT + NO CLAUDE License (`MITNC-1.0`). See [LICENSE](LICENSE).
